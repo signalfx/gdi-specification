@@ -164,6 +164,8 @@ to the repo.
 
 - MUST have a signature or a checksum with signature for all release artifacts
   - SHOULD use Splunk signing key
+- MUST include a software bill of materials (SBOM) in
+  [SPDX](https://spdx.dev/learn/overview/) format.
 - MUST use [signed tags](https://docs.github.com/en/github/authenticating-to-github/signing-tags)
 - MUST have a [tag protection rule](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/configuring-tag-protection-rules)
   for the release tags (e.g. `v*`)
