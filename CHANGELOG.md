@@ -41,6 +41,10 @@
 
 #### Enhancements
 
+- Remove the requirement to update dependent examples in the archived Splunk
+  OpenTelemetry example repository to use the latest release.
+  [#438](https://github.com/signalfx/gdi-specification/pull/438)
+
 #### Bugfixes
 
 ### Behaviors
