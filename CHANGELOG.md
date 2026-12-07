@@ -41,6 +41,12 @@
 
 #### Enhancements
 
+- Require all releases to include a software bill of materials (SBOM) in SPDX
+  format. [#439](https://github.com/signalfx/gdi-specification/pull/439)
+  See the implementation examples for
+  [JavaScript](https://github.com/signalfx/splunk-otel-js/pull/1208) and
+  [Java](https://github.com/signalfx/splunk-otel-java/pull/3239).
+
 #### Bugfixes
 
 ### Behaviors
