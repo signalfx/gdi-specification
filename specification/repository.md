@@ -170,9 +170,6 @@ to the repo.
 - MUST have a [tag protection rule](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/configuring-tag-protection-rules)
   for the release tags (e.g. `v*`)
 - MUST state version of OpenTelemetry repository built against if applicable
-- MUST update all examples in the [Splunk OpenTelemetry example
-  repository](https://github.com/signalfx/tracing-examples/tree/main/opentelemetry-tracing)
-  that depends on the repository to use the latest release.
 
 ## Instrumentation Libraries
 
