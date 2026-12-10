@@ -330,23 +330,17 @@ settings it contains.
 
 ### Payload Validation
 
-Agents MUST validate the structure, types, and value constraints of every
-supported setting in a received `splunk.remote.config` payload before applying
-it. This requirement applies to all sections and fields of the remote
-configuration payload.
-
-Agents SHOULD automatically correct numeric values that fall outside a field's
-defined bounds before completing validation. Corrected values MUST satisfy all
-constraints defined for that field, including inclusive and exclusive bounds.
-This allows otherwise valid payloads to be applied when range errors can be
-corrected.
+Before applying a received `splunk.remote.config` payload, agents MUST validate
+its structure and check the types and value constraints of all supported fields
+present. Validation MUST use the values as received. A single invalid supported
+section or field makes the entire payload invalid.
 
 ### Failure Behavior
 
 If an agent cannot parse, validate, or apply a received `splunk.remote.config`
-payload, it MUST reject the entire payload and SHOULD continue using the
-configuration that was effective immediately before the failed update. The
-failed payload SHOULD NOT be partially applied.
+payload, it MUST reject the entire payload without applying any of its settings
+and MUST continue using the configuration that was effective immediately before
+the failed update.
 
 If the agent previously accepted remote configurations during the current
 process lifetime, the most recently accepted configuration remains
@@ -356,9 +350,13 @@ configuration.
 
 The agent MUST report an unsuccessful update through
 [`AgentToServer.remote_config_status`](https://opentelemetry.io/docs/specs/opamp/#agenttoserverremote_config_status)
-with the status `FAILED`. Subsequent effective configuration reports MUST
-reflect the configuration actually in use after the failed update. If the
-previous configuration was fully retained, the reports MUST reflect that
+with the status `FAILED`, the rejected configuration's hash in
+`last_remote_config_hash`, and the reason for rejection in `error_message`.
+For field validation errors, the message SHOULD identify the invalid field and
+the violated constraint. The agent MUST use `APPLIED` only after successfully
+applying the received remote configuration.
+
+Subsequent effective configuration reports MUST reflect the retained
 configuration.
 
 ### Data Format
@@ -381,7 +379,7 @@ distribution:
         report_locks: false
 ```
 
-Agents SHOULD be relaxed in parsing and SHOULD ignore all other values.
+Agents SHOULD ignore sections and fields they do not support.
 
 * When `cpu_profiler` is present, it indicates that the CPU profiler SHOULD be
   started if it is not currently running.
@@ -411,8 +409,8 @@ Agents SHOULD be relaxed in parsing and SHOULD ignore all other values.
   it indicates that the snapshot profiler is enabled with the default sampling
   interval.
 * When `callgraphs.selection_probability` is present, it indicates the
-  probability of selecting a trace for snapshot profiling. The value applied by
-  the agent MUST be greater than `0` and less than or equal to `1`.
+  probability of selecting a trace for snapshot profiling and MUST be greater
+  than `0` and less than or equal to `1`.
 * When `callgraphs.selection_probability` is omitted but `callgraphs` is
   present, it indicates that the snapshot profiler is enabled with the default
   selection probability.
@@ -429,6 +427,6 @@ modify profiler settings.
 
 When an agent is able to change state based on remote configuration values,
 subsequent effective configuration reports (as requested by the server)
-MUST reflect the validated values actually in use, including any corrections.
+MUST reflect these changes.
 
 Agents MUST NOT perform any local persistence of remote configuration values.
