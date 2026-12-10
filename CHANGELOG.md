@@ -23,6 +23,9 @@
   [#408](https://github.com/signalfx/gdi-specification/pull/408)
 - Define optional thread lock reporting settings for Always On CPU and snapshot
   profilers.
+- Add `SPLUNK_OPAMP_REMOTE_CONFIG_UPDATE_THROTTLING_INTERVAL` and the OpAMP YAML
+  setting `features.remote_config.update_throttling_interval`.
+  [#441](https://github.com/signalfx/gdi-specification/pull/441)
 
 #### Bugfixes
 
@@ -83,6 +86,8 @@
 - Clarify that OpAMP remote configuration updates carry a complete file and
   replace the previous remote configuration.
   [#435](https://github.com/signalfx/gdi-specification/pull/435)
+- Define optional throttling for OpAMP remote configuration updates.
+  [#441](https://github.com/signalfx/gdi-specification/pull/441)
 
 #### Bugfixes
 

@@ -353,6 +353,36 @@ reflect the configuration actually in use after the failed update. If the
 previous configuration was fully retained, the reports MUST reflect that
 configuration.
 
+### Throttling
+
+Agents MAY throttle `splunk.remote.config` updates to protect the stability of
+the agent and the instrumented application.
+
+An agent that throttles updates MUST record the receipt time of the first
+update after startup and then process the update. For each later update, the
+agent MUST check whether the received `splunk.remote.config` matches the remote
+configuration currently in effect. If it matches, the agent MUST treat the
+update as already applied and leave the recorded receipt time unchanged.
+Otherwise, the agent MUST compare the elapsed time since the recorded receipt
+time with the throttling interval.
+
+* If the elapsed time is less than the throttling interval, the agent MUST
+  reject the update and retain both the effective configuration and the
+  recorded receipt time. The agent MUST report `FAILED` as described in
+  [Failure Behavior](#failure-behavior) and set `error_message` to `THROTTLED`
+  string, so backend is able to detect throttling and resend remote configuration.
+* If the elapsed time is at least the throttling interval, the agent MUST
+  record the new receipt time and process the update. The new receipt time
+  starts the next throttling window even if processing fails.
+
+If throttling is supported, it MUST be configurable as described in
+[OpAMP environment](configuration.md#opamp-environment).
+
+The server MAY resend a throttled update. If the retry differs from the remote
+configuration currently in effect, the agent MUST apply the same throttling and
+validation rules, even if its configuration hash matches the one reported for
+the earlier rejection.
+
 ### Data Format
 
 When agents receive a remote configuration with the key `splunk.remote.config` and
