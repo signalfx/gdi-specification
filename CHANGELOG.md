@@ -83,6 +83,8 @@
 - Clarify that OpAMP remote configuration updates carry a complete file and
   replace the previous remote configuration.
   [#435](https://github.com/signalfx/gdi-specification/pull/435)
+- Define optional throttling for OpAMP remote configuration updates.
+  [#440](https://github.com/signalfx/gdi-specification/issues/440)
 
 #### Bugfixes
 
