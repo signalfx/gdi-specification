@@ -387,7 +387,7 @@ MUST be provided when opting in to OpAMP:
 
 The following optional configuration options MAY be provided:
 
-| Name                            | Default | Description                                            |
+| Name                                                    | Default | Description                                             |
 |---------------------------------------------------------|---------|---------------------------------------------------------|
 | `SPLUNK_OPAMP_POLLING_INTERVAL`                         | 30000   | Number of milliseconds between agent-to-server polls.   |
 | `SPLUNK_OPAMP_REMOTE_CONFIG`                            | false   | Set to `true` to enable remote configuration features.  |
