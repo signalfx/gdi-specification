@@ -74,7 +74,8 @@
 
 #### Enhancements
 
-- Reject the entire payload if any supported section or field is invalid.
+- Reject the entire payload if any supported configuration section
+  or field is invalid.
   [#433](https://github.com/signalfx/gdi-specification/pull/433)
 - Make reporting `OTEL_EXPERIMENTAL_CONFIG_FILE` in effective configuration
   optional for agents that support the variable.
