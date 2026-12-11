@@ -6,8 +6,21 @@
 
 #### Breaking changes
 
+- Require instrumentation libraries with CPU profiling capabilities to define,
+  document, and enforce a runtime-specific minimum AlwaysOn CPU profiling
+  sampling interval across all configuration sources.
+  [#430](https://github.com/signalfx/gdi-specification/pull/430)
+
 #### Enhancements
 
+- Add initial configuration for OpAMP clients.
+  [#375](https://github.com/signalfx/gdi-specification/pull/375)
+- Require referencing GitHub Actions by commit hash.
+  [#385](https://github.com/signalfx/gdi-specification/pull/385)
+- Update `OTEL_EXPERIMENTAL_CONFIG_FILE` to `OTEL_CONFIG_FILE`.
+  [#390](https://github.com/signalfx/gdi-specification/pull/390)
+- Add new document describing Combined Agent behavior.
+  [#408](https://github.com/signalfx/gdi-specification/pull/408)
 - Define optional thread lock reporting settings for Always On CPU and snapshot
   profilers.
 
@@ -17,11 +30,22 @@
 
 #### Enhancements
 
+- Allow stable components to tighten runtime or dependency version requirements
+  for security fixes. Clarify compatibility and release note requirements for
+  such fixes.
+  [#431](https://github.com/signalfx/gdi-specification/pull/431)
+
 ### Repository
 
 #### Breaking changes
 
 #### Enhancements
+
+- Remove the requirement to update dependent examples in the archived Splunk
+  OpenTelemetry example repository to use the latest release.
+  [#438](https://github.com/signalfx/gdi-specification/pull/438)
+- Require all releases to include a software bill of materials (SBOM) in SPDX
+  format. [#439](https://github.com/signalfx/gdi-specification/pull/439)
 
 #### Bugfixes
 
@@ -58,6 +82,9 @@
   multithreaded runtimes.
 - Define how remote configuration controls thread lock reporting for
   multithreaded runtimes.
+- Clarify that OpAMP remote configuration updates carry a complete file and
+  replace the previous remote configuration.
+  [#435](https://github.com/signalfx/gdi-specification/pull/435)
 
 #### Bugfixes
 
