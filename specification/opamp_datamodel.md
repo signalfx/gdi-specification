@@ -333,7 +333,7 @@ settings it contains.
 Before applying a received `splunk.remote.config` payload, agents MUST validate
 its structure and check the types and value constraints of all supported fields
 present. Validation MUST use the values as received. A single invalid supported
-section or field makes the entire payload invalid.
+configuration section or field makes the entire payload invalid.
 
 ### Failure Behavior
 
