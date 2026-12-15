@@ -364,14 +364,14 @@ agent MUST check whether the received `splunk.remote.config` matches the remote
 configuration currently in effect. If it matches, the agent MUST treat the
 update as already applied and leave the recorded receipt time unchanged.
 Otherwise, the agent MUST compare the elapsed time since the recorded receipt
-time with the throttling interval.
+time with the throttle interval.
 
-* If the elapsed time is less than the throttling interval, the agent MUST
+* If the elapsed time is less than the throttle interval, the agent MUST
   reject the update and retain both the effective configuration and the
   recorded receipt time. The agent MUST report `FAILED` as described in
   [Failure Behavior](#failure-behavior) and set `error_message` to `THROTTLED`
   string, so backend is able to detect throttling and resend remote configuration.
-* If the elapsed time is at least the throttling interval, the agent MUST
+* If the elapsed time is at least the throttle interval, the agent MUST
   record the new receipt time and process the update. The new receipt time
   starts the next throttling window even if processing fails.
 

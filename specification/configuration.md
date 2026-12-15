@@ -387,11 +387,11 @@ MUST be provided when opting in to OpAMP:
 
 The following optional configuration options MAY be provided:
 
-| Name                                                    | Default | Description                                             |
-|---------------------------------------------------------|---------|---------------------------------------------------------|
-| `SPLUNK_OPAMP_POLLING_INTERVAL`                         | 30000   | Number of milliseconds between agent-to-server polls.   |
-| `SPLUNK_OPAMP_REMOTE_CONFIG`                            | false   | Set to `true` to enable remote configuration features.  |
-| `SPLUNK_OPAMP_REMOTE_CONFIG_UPDATE_THROTTLING_INTERVAL` | 60000   | Minimum delay between remote configuration updates. [1] |
+| Name                                           | Default | Description                                             |
+|------------------------------------------------|---------|---------------------------------------------------------|
+| `SPLUNK_OPAMP_POLLING_INTERVAL`                | 30000   | Number of milliseconds between agent-to-server polls.   |
+| `SPLUNK_OPAMP_REMOTE_CONFIG`                   | false   | Set to `true` to enable remote configuration features.  |
+| `SPLUNK_OPAMP_REMOTE_CONFIG_THROTTLE_INTERVAL` | 60000   | Minimum delay between remote configuration updates. [1] |
 
 [1] Unit: milliseconds. Value must be >= 0, where 0 disables throttling.
 
@@ -408,7 +408,7 @@ distribution:
       polling_interval: 30000
       features:
         remote_config:
-          update_throttling_interval: 60000
+          throttle_interval: 60000
 ```
 
 _Note: When the opamp endpoint node is present in the yaml, it implies that
