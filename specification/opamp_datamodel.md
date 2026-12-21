@@ -333,12 +333,19 @@ remote configuration. After that, the accepted remote configuration is the
 authoritative source for whether profilers are running and for the profiler
 settings it contains.
 
+### Payload Validation
+
+Before applying a received `splunk.remote.config` payload, agents MUST validate
+its structure and check the types and value constraints of all supported fields
+present. Validation MUST use the values as received. A single invalid supported
+configuration section or field makes the entire payload invalid.
+
 ### Failure Behavior
 
 If an agent cannot parse, validate, or apply a received `splunk.remote.config`
-payload, it MUST reject the entire payload and SHOULD continue using the
-configuration that was effective immediately before the failed update. The
-failed payload SHOULD NOT be partially applied.
+payload, it MUST reject the entire payload without applying any of its settings
+and MUST continue using the configuration that was effective immediately before
+the failed update.
 
 If the agent previously accepted remote configurations during the current
 process lifetime, the most recently accepted configuration remains
@@ -348,9 +355,13 @@ configuration.
 
 The agent MUST report an unsuccessful update through
 [`AgentToServer.remote_config_status`](https://opentelemetry.io/docs/specs/opamp/#agenttoserverremote_config_status)
-with the status `FAILED`. Subsequent effective configuration reports MUST
-reflect the configuration actually in use after the failed update. If the
-previous configuration was fully retained, the reports MUST reflect that
+with the status `FAILED`, the rejected configuration's hash in
+`last_remote_config_hash`, and the reason for rejection in `error_message`.
+For field validation errors, the message SHOULD identify the invalid field and
+the violated constraint. The agent MUST use `APPLIED` only after successfully
+applying the received remote configuration.
+
+Subsequent effective configuration reports MUST reflect the retained
 configuration.
 
 ### Data Format
@@ -373,7 +384,7 @@ distribution:
         report_locks: false
 ```
 
-Agents SHOULD be relaxed in parsing and SHOULD ignore all other values.
+Agents SHOULD ignore sections and fields they do not support.
 
 * When `cpu_profiler` is present, it indicates that the CPU profiler SHOULD be
   started if it is not currently running.
