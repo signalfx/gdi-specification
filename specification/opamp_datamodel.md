@@ -346,12 +346,40 @@ authoritative. Otherwise, the startup configuration remains authoritative.
 The absence of a remote configuration update MUST NOT change the effective
 configuration.
 
-The agent MUST report an unsuccessful update through
+The agent MUST report failures to parse, validate, or apply an update through
 [`AgentToServer.remote_config_status`](https://opentelemetry.io/docs/specs/opamp/#agenttoserverremote_config_status)
 with the status `FAILED`. Subsequent effective configuration reports MUST
 reflect the configuration actually in use after the failed update. If the
 previous configuration was fully retained, the reports MUST reflect that
 configuration.
+
+### Throttling
+
+Agents MAY throttle `splunk.remote.config` updates to protect the stability of
+the agent and the instrumented application.
+
+An agent that throttles updates MUST record the receipt time of the first
+update after startup and then process the update. For each later update, the
+agent MUST check whether the received `splunk.remote.config` matches the remote
+configuration currently in effect. If it matches, the agent MUST treat the
+update as already applied and leave the recorded receipt time unchanged.
+Otherwise, the agent MUST compare the elapsed time since the recorded receipt
+time with the throttle interval.
+
+* If the elapsed time is less than the throttle interval, the agent MUST
+  discard the update and retain both the effective configuration and the
+  recorded receipt time. The agent MUST log the throttling event and MUST omit
+  `remote_config_status` for that update from its messages to the server. This
+  avoids a configuration feedback loop.
+* If the elapsed time is at least the throttle interval, the agent MUST
+  record the new receipt time and process the update. The new receipt time
+  starts the next throttling window even if processing fails.
+
+If throttling is supported, it MUST be configurable as described in
+[OpAMP environment](configuration.md#opamp-environment).
+
+The server MAY resend a discarded update. The agent MUST evaluate the retry
+under the same rules as any other update.
 
 ### Data Format
 
